@@ -14,7 +14,7 @@ The product UI is in PT-BR and amounts are in BRL (built for Brazilian users);
 this hub and the module READMEs are in English.
 
 **Live backend:** the API runs on Render at
-[finanzas-backend-rmik.onrender.com](https://finanzas-backend-rmik.onrender.com)
+[finanzas-backend-bw2f.onrender.com](https://finanzas-backend-bw2f.onrender.com)
 (free tier, so the first request after idle can take a while to wake up; it
 requires authentication). The frontend and the WhatsApp bot point at it by
 default.
