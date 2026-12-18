@@ -13,8 +13,8 @@ figure.
 The product UI is in PT-BR and amounts are in BRL (built for Brazilian users);
 this hub and the module READMEs are in English.
 
-**Live backend:** the API runs on Render at
-[finanzas-backend-rmik.onrender.com](https://finanzas-backend-rmik.onrender.com)
+**Live backend:** the API runs on Fly.io at
+[finanzas-backend.fly.dev](https://finanzas-backend.fly.dev)
 (free tier, so the first request after idle can take a while to wake up; it
 requires authentication). The frontend and the WhatsApp bot point at it by
 default.
@@ -60,7 +60,7 @@ flowchart LR
     Bot -->|REST + X-Bot-Key + X-Whatsapp-Id| API
     API -->|verify ID token| FB
     API --> DB[(PostgreSQL)]
-    API -.->|deployed on| Render[Render<br/>free tier]
+    API -.->|deployed on| Fly[Fly.io]
 ```
 
 - The **frontend** is a single-page app; an axios interceptor attaches the
