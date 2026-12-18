@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/dimitrimonteiro/finanZas-frontend/main/public/finanzas_logo.svg" alt="FinanZas logo" width="140">
+</p>
+
 # FinanZas
 
 **Personal finance management with a web dashboard and a WhatsApp bot.**
@@ -8,6 +12,12 @@ figure.
 
 The product UI is in PT-BR and amounts are in BRL (built for Brazilian users);
 this hub and the module READMEs are in English.
+
+**Live backend:** the API runs on Render at
+[finanzas-backend-rmik.onrender.com](https://finanzas-backend-rmik.onrender.com)
+(free tier, so the first request after idle can take a while to wake up; it
+requires authentication). The frontend and the WhatsApp bot point at it by
+default.
 
 ## Repositories
 
@@ -31,7 +41,8 @@ this hub and the module READMEs are in English.
 - **Savings goals** — goals with deposits (aportes) and progress tracking.
 - **Recurring transactions** — monthly recurrences generated automatically.
 - **Reports & export** — comparisons, fixed vs. variable, savings rate, PDF
-  report and JSON export of your data.
+  report, JSON export from Settings and CSV export/import via the API
+  (data portability).
 - **Secure account linking** — the WhatsApp number is linked with a
   single-use, short-lived code generated in Settings; no user ID is pasted
   into the chat. Web auth is Firebase Auth (e-mail/password and Google); the
@@ -49,6 +60,7 @@ flowchart LR
     Bot -->|REST + X-Bot-Key + X-Whatsapp-Id| API
     API -->|verify ID token| FB
     API --> DB[(PostgreSQL)]
+    API -.->|deployed on| Render[Render<br/>free tier]
 ```
 
 - The **frontend** is a single-page app; an axios interceptor attaches the
@@ -65,8 +77,9 @@ flowchart LR
 
 ## Running locally
 
-Each module has its own README with prerequisites and environment variables.
-In short:
+Each module has its own README with prerequisites and environment variables,
+and each repository runs CI on GitHub Actions (backend tests, frontend
+build/tests, bot parser tests). In short:
 
 1. **Backend** — PostgreSQL + Spring Boot on port `8080`
    ([finanZas-backend](https://github.com/dimitrimonteiro/finanZas-backend)).
@@ -79,7 +92,6 @@ In short:
 
 ## Roadmap
 
-- CI (GitHub Actions) across the three repositories
 - Credit-card invoices and installments
 - Natural-language queries in the bot ("quanto gastei com mercado?")
 - Receipt photo capture (NFC-e QR code / OCR) and voice notes
